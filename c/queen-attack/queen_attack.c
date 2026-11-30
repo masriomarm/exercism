@@ -29,10 +29,8 @@ attack_status_t can_attack(position_t queen_1, position_t queen_2) {
   attack_status_t status = CAN_NOT_ATTACK;
   if (valid_positions(&queen_1, &queen_2)) {
     if (position_same_col(&queen_1, &queen_2) ||
-        position_same_row(&queen_1, &queen_2)) {
-      status = CAN_ATTACK;
-    }
-    if (position_same_diag(&queen_1, &queen_2)) {
+        position_same_row(&queen_1, &queen_2) ||
+        position_same_diag(&queen_1, &queen_2)) {
       status = CAN_ATTACK;
     }
   } else {
