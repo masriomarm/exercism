@@ -1,0 +1,4 @@
+import '../justfile'
+
+run:
+    make test
