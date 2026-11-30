@@ -1,4 +1,4 @@
-import '../justfile'
+import? '../justfile'
 
 run:
     make test
