@@ -8,8 +8,8 @@
 
 static bool dart_laned(coordinate_t position, int radius)
 {
-  float radDart = sqrt((pow(position.x, 2)) + (pow(position.y, 2)));
-  bool landed = radDart <= radius;
+  double radDart = sqrt((pow(position.x, 2)) + (pow(position.y, 2)));
+  bool landed = ceil(radDart) <= (double)radius;
 
 #if DEBUG
   printf("Landed at %d: %d\n", radius, landed);
@@ -21,7 +21,7 @@ static bool dart_laned(coordinate_t position, int radius)
 int score(coordinate_t position){
   int score = 0;
 #if DEBUG
-  printf("Position x: %d\nPosition y: %d\n", position.x, position.y);
+  printf("Position x: %f\nPosition y: %f\n", position.x, position.y);
 #endif /* if DEBUG */
 
   if (dart_laned(position, RADIUS_INNER)) {

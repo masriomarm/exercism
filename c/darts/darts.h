@@ -6,8 +6,8 @@
 #define RADIUS_INNER 1
 
 typedef struct {
-  int x;
-  int y;
+  double x;
+  double y;
 } coordinate_t;
 
 #define DEBUG 0
