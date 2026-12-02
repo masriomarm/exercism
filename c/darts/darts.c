@@ -1,8 +1,36 @@
 #include "darts.h"
+#include <stdbool.h>
+#include <math.h>
+
+#if DEBUG
+#include <stdio.h>
+#endif /* if DEBUG */
+
+static bool dart_laned(coordinate_t position, int radius)
+{
+  float radDart = sqrt((pow(position.x, 2)) + (pow(position.y, 2)));
+  bool landed = radDart <= radius;
+
+#if DEBUG
+  printf("Landed at %d: %d\n", radius, landed);
+#endif /* if DEBUG */
+
+  return landed;
+}
 
 int score(coordinate_t position){
   int score = 0;
-  (void)position;
+#if DEBUG
+  printf("Position x: %d\nPosition y: %d\n", position.x, position.y);
+#endif /* if DEBUG */
+
+  if (dart_laned(position, RADIUS_INNER)) {
+    score = 10;
+  } else if (dart_laned(position, RADIUS_MID)) {
+    score = 5;
+  } else if (dart_laned(position, RADIUS_OUTER)) {
+    score = 1;
+  }
 
   return score;
 }

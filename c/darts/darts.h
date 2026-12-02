@@ -1,10 +1,16 @@
 #ifndef DARTS_H
 #define DARTS_H
 
+#define RADIUS_OUTER 10
+#define RADIUS_MID   5
+#define RADIUS_INNER 1
+
 typedef struct {
-  float y;
-  float x;
+  int x;
+  int y;
 } coordinate_t;
+
+#define DEBUG 0
 
 /**
  * calcuate player score
