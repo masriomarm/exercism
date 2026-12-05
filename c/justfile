@@ -2,3 +2,6 @@ import? '../justfile'
 
 run:
     make test
+
+check:
+    make memcheck
