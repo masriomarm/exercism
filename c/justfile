@@ -3,5 +3,5 @@ import? '../justfile'
 run:
     make test
 
-check:
+check: run
     make memcheck
